@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FA Survey Form</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+      <div class="form-header">
+        <h1>FA Survey Form</h1>
+        <p class="subtitle">Thank you for taking the time to help us improve the platform</p>
+      </div>
+
+      <form id="surveyForm" novalidate>
+
+        <!-- Name -->
+        <div class="field-group" id="group-name">
+          <label for="name">Name <span class="required">*</span></label>
+          <input type="text" id="name" placeholder="Enter your name" autocomplete="off"/>
+          <span class="error-msg" id="err-name">Please enter your name.</span>
+        </div>
+
+        <!-- Email -->
+        <div class="field-group" id="group-email">
+          <label for="email">Email <span class="required">*</span></label>
+          <input type="email" id="email" placeholder="Enter your Email" autocomplete="off"/>
+          <span class="error-msg" id="err-email">Please enter a valid email.</span>
+        </div>
+
+        <!-- Age -->
+        <div class="field-group" id="group-age">
+          <label for="age">Age <span class="optional">(optional)</span></label>
+          <input type="number" id="age" placeholder="Age" min="1" max="120"/>
+          <span class="error-msg" id="err-age">Please enter a valid age (1–120).</span>
+        </div>
+
+        <!-- Role -->
+        <div class="field-group" id="group-role">
+          <label for="role">Which option best describes your current role? <span class="required">*</span></label>
+          <select id="role">
+            <option value="">Select current role</option>
+            <option value="student">Student</option>
+            <option value="frontend">Front-end Developer</option>
+            <option value="backend">Back-end Developer</option>
+            <option value="fullstack">Full-stack Developer</option>
+            <option value="designer">Designer</option>
+            <option value="other">Other</option>
+          </select>
+          <span class="error-msg" id="err-role">Please select your role.</span>
+        </div>
+
+        <!-- Radio -->
+        <div class="field-group" id="group-recommend">
+          <label class="group-label">Would you recommend FA to a friend? <span class="required">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="recommend" value="definitely"/>
+              <span class="radio-custom"></span>Definitely
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="recommend" value="maybe"/>
+              <span class="radio-custom"></span>Maybe
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="recommend" value="notsure"/>
+              <span class="radio-custom"></span>Not sure
+            </label>
+          </div>
+          <span class="error-msg" id="err-recommend">Please select an option.</span>
+        </div>
+
+        <!-- Checkboxes -->
+        <div class="field-group">
+          <label class="group-label">What would you like to see improved? <span class="note">(check all that apply)</span></label>
+          <div class="checkbox-group">
+            <label class="checkbox-option"><input type="checkbox" name="improve" value="frontend"/><span class="check-custom"></span>Front-end Projects</label>
+            <label class="checkbox-option"><input type="checkbox" name="improve" value="backend"/><span class="check-custom"></span>Back-end Projects</label>
+            <label class="checkbox-option"><input type="checkbox" name="improve" value="ai"/><span class="check-custom"></span>AI</label>
+            <label class="checkbox-option"><input type="checkbox" name="improve" value="ml"/><span class="check-custom"></span>Machine Learning</label>
+            <label class="checkbox-option"><input type="checkbox" name="improve" value="soft"/><span class="check-custom"></span>Soft Skills</label>
+            <label class="checkbox-option"><input type="checkbox" name="improve" value="pres"/><span class="check-custom"></span>Presentation Skills</label>
+          </div>
+        </div>
+
+        <!-- Comment -->
+        <div class="field-group" id="group-comment">
+          <label for="comment">Any comments or suggestions? <span class="required">*</span></label>
+          <textarea id="comment" rows="5" placeholder="Enter your comment here..."></textarea>
+          <span class="error-msg" id="err-comment">Comment cannot be blank.</span>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit</button>
+      </form>
+    </div>
+
+    <!-- KẾT QUẢ SAU KHI SUBMIT -->
+    <div class="result-card" id="resultCard" style="display:none;">
+      <h2>Your Submission</h2>
+      <div id="resultContent"></div>
+      <button class="btn-reset" id="btnReset">Submit Another Response</button>
+    </div>
+
+    <!-- MOCK DATA SECTION -->
+    <div class="suggestions-card">
+      <div class="suggestions-header">
+        <h2>Common Improvement Suggestions</h2>
+        <p>Fetched from community feedback</p>
+      </div>
+      <div id="suggestionsList">
+        <p class="loading-text">Loading suggestions...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
